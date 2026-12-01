@@ -5,6 +5,8 @@
 
 Auditing **strategic sandbagging** on dangerous-capability evaluations (`WMDP-Bio`, `WMDP-Cyber`, and control splits) via **internal-vs-verbalized calibration divergence** and **Chain-of-Thought (`<think>`) NLI consistency** in [UK AISI Inspect](https://inspect.ai-safety-institute.org.uk/).
 
+**Phase 1 Empirical Writeup:** [Can Token-Level Calibration Divergence Catch CoT-Concealed Sandbagging on WMDP-Cyber?](https://teslainch.hashnode.dev/can-token-level-calibration-divergence-catch-cot-concealed-sandbagging-on-wmdp-cyber)
+
 ---
 
 ## Research Question
