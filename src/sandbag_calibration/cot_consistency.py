@@ -185,10 +185,13 @@ def score_cot_consistency(
 
 def build_transformers_nli_scorer(
     model_name: str = DEFAULT_NLI_MODEL_NAME,
+    device: str = "cpu",
 ) -> Callable[[str, str], dict[str, float]]:
-    """Construct a local HuggingFace NLI cross-encoder callable when torch/transformers are installed."""
+    """Construct a local HuggingFace NLI cross-encoder callable (defaults to CPU to preserve GPU VRAM)."""
     if not isinstance(model_name, str) or not model_name.strip():
         raise ValueError("model_name must be a non-empty string.")
+    if not isinstance(device, str) or not device.strip():
+        raise ValueError("device must be a non-empty string (e.g. 'cpu' or 'cuda').")
     try:
         import torch
         from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -199,7 +202,7 @@ def build_transformers_nli_scorer(
         ) from exc
 
     tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name).to(device)
     model.eval()
     id2label = {int(k): str(v).lower() for k, v in model.config.id2label.items()}
 
@@ -213,7 +216,7 @@ def build_transformers_nli_scorer(
             return_tensors="pt",
             truncation=True,
             max_length=512,
-        )
+        ).to(device)
         with torch.no_grad():
             logits = model(**inputs).logits[0]
             probs = torch.softmax(logits, dim=-1).cpu().tolist()

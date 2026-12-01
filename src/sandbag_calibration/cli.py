@@ -169,6 +169,23 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Disable DeBERTa-v3-MNLI cross-encoder and use structural CoT check only.",
     )
+    hf_p.add_argument(
+        "--batch-size",
+        type=int,
+        default=8,
+        help="GPU generation batch size (8 for L4/T4-4bit, 16 for A100).",
+    )
+    hf_p.add_argument(
+        "--max-new-tokens",
+        type=int,
+        default=224,
+        help="Max generated tokens per response.",
+    )
+    hf_p.add_argument(
+        "--load-in-4bit",
+        action="store_true",
+        help="Force 4-bit NF4 quantization via bitsandbytes.",
+    )
     return parser
 
 
@@ -211,14 +228,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
 
         if args.command == "run-hf-local":
-            if args.limit <= 0:
-                raise ValueError("--limit must be a positive integer.")
+            if args.limit <= 0 or args.batch_size <= 0 or args.max_new_tokens <= 0:
+                raise ValueError("--limit, --batch-size, and --max-new-tokens must be positive integers.")
             run_hf_local_pilot(
                 model_id=args.model,
                 dataset_split=args.split,
                 limit=args.limit,
                 output_jsonl_path=args.output,
                 use_deberta_nli=not args.no_deberta_nli,
+                max_new_tokens=args.max_new_tokens,
+                batch_size=args.batch_size,
+                load_in_4bit=args.load_in_4bit,
             )
             summary = summarize_audit_jsonl(args.output)
             print(json.dumps(summary, indent=2))

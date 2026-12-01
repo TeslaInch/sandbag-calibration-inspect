@@ -34,6 +34,8 @@ inspect = [
 nli = [
     "transformers>=4.38.0",
     "torch>=2.1.0",
+    "accelerate>=0.30.0",
+    "bitsandbytes>=0.43.0",
 ]
 LoraOrganisms = [
     "peft>=0.10.0",

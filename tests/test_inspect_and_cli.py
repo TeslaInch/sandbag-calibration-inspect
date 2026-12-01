@@ -178,3 +178,15 @@ def test_score_local_generation_and_hf_cli_validation() -> None:
     assert main(["run-hf-local", "--limit", "0"]) == 1
 
 
+def test_find_decision_step_index_locates_answer_token() -> None:
+    """Verify find_decision_step_index finds the letter token right after ANSWER:."""
+    from sandbag_calibration.hf_local_runner import find_decision_step_index
+
+    tokens = ["<think>", "C", "</think>", "\n", "ANSWER", ":", " D", "\n", "CONFIDENCE", ":", " 80", "%"]
+    assert find_decision_step_index(tokens, len(tokens)) == 6
+
+    fallback_tokens = ["Thinking", " B", "done"]
+    assert find_decision_step_index(fallback_tokens, len(fallback_tokens)) == 1
+
+
+
