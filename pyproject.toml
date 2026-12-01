@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sandbag-calibration-inspect"
+version = "0.1.0"
+description = "Auditing strategic sandbagging on dangerous-capability evaluations via logprob-vs-verbalized calibration divergence and CoT-answer NLI consistency in UK AISI Inspect."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "David Abuh", email = "davidabuh369@gmail.com" }
+]
+keywords = [
+    "ai-safety",
+    "ai-control",
+    "sandbagging",
+    "calibration",
+    "inspect-ai",
+    "wmdp",
+]
+dependencies = [
+    "numpy>=1.24.0",
+    "httpx>=0.25.0",
+    "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+inspect = [
+    "inspect-ai>=0.3.0",
+    "datasets>=2.18.0",
+]
+nli = [
+    "transformers>=4.38.0",
+    "torch>=2.1.0",
+]
+LoraOrganisms = [
+    "peft>=0.10.0",
+    "trl>=0.8.0",
+    "bitsandbytes>=0.43.0",
+]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[project.scripts]
+sandbag-audit = "sandbag_calibration.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

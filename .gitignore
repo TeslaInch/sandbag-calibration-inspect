@@ -1,0 +1,24 @@
+# Python bytecode and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets & environment variables (NEVER commit API keys)
+.env
+.env.local
+
+# Evaluation logs & cached checkpoints (keep committed summary figures in results/figures/)
+logs/
+.pytest_cache/
+.coverage
+htmlcov/
+results/raw_runs/*.jsonl
